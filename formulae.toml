@@ -72,7 +72,7 @@ runtime = [
 
 [hop3-cli]
 pypi = "hop3-cli"
-version = "0.8.1"
+version = "0.8.2"
 class_name = "Hop3Cli"
 desc = "Command-line interface for Hop3 servers (Heroku-like deployment via JSON-RPC)"
 homepage = "https://pypi.org/project/hop3-cli/"
