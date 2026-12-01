@@ -3,8 +3,8 @@ class Libera < Formula
 
   desc "Abilian's desktop office suite"
   homepage "https://docs.liberasuite.eu/"
-  url "https://files.pythonhosted.org/packages/40/90/25fefe0b70badf148c5ef760175a0e2659947525da4b42eee88e3bee408b/libera-0.7.3.tar.gz"
-  sha256 "2b3b0370dfb61afda8513ae916b1bee84dae14c181c83bbc4941e93e230dc233"
+  url "https://files.pythonhosted.org/packages/96/ad/c16d4f905c89b11614b526bbf5e04fd7b5f966fcb23b77731fde85e9e2c2/libera-0.7.4.tar.gz"
+  sha256 "c646c1004f905c2b7882a4f5a41c2a964c2c6f140b84ae12a564597e12bc9da6"
   license "Apache-2.0"
 
   depends_on "python@3.13"
@@ -14,8 +14,8 @@ class Libera < Formula
     # converter, a binary wheel per platform, and libera-web, the editors and fonts.
 
     resource "libera-core" do
-      url "https://files.pythonhosted.org/packages/20/5e/0411a8f6be5405037adde39578e6d0bf1d12761f91ca49efade5208d2889/libera_core-0.7.3-py3-none-macosx_14_0_arm64.whl"
-      sha256 "81105f1f3dc3c2e1ad48ea9b60e16d2c97e7f756cf441700451ed402d0aadded"
+      url "https://files.pythonhosted.org/packages/af/01/55c0666695dc94275e0a08de660c1436968c08e2bf46c90d8ac904c1c9c8/libera_core-0.7.4-py3-none-macosx_14_0_arm64.whl"
+      sha256 "9824c938763520a02669509f7fb87731fd15b4505e3d0cadee3c5256958c8c58"
     end
 
     resource "pyobjc-core" do
@@ -72,8 +72,8 @@ class Libera < Formula
     depends_on "webkitgtk"
 
     resource "libera-core" do
-      url "https://files.pythonhosted.org/packages/bc/a6/761e674f8c88989d9adb7755e7450040dc1f948fcd90d581f7c1bca73364/libera_core-0.7.3-py3-none-manylinux_2_34_x86_64.whl"
-      sha256 "8073e315dc1d83c0e8ce3572472c376dece05fd4397cdf3d165f0ad7f4fa2898"
+      url "https://files.pythonhosted.org/packages/32/5f/30f82b13aed1096a9a6596c5b611d4d7f1adfc9423277e98c9177979574a/libera_core-0.7.4-py3-none-manylinux_2_34_x86_64.whl"
+      sha256 "41713afcb23d8da1914c07dd37ad76ac16f1df11707e70c555f29369b967cb81"
     end
   end
 
@@ -83,8 +83,8 @@ class Libera < Formula
   end
 
   resource "libera-web" do
-    url "https://files.pythonhosted.org/packages/4f/d3/397cbb3af79585d045af3bddb22f7ae8157e6ce27966796ff19020bafe73/libera_web-0.7.3-py3-none-any.whl"
-    sha256 "7d122f8da2a2fa2746511bb25293337f1ea1140db13db329f5ab281763212085"
+    url "https://files.pythonhosted.org/packages/af/95/0678b6323588ffcf2286d007173a3efb73cb659fc8f5fc88d39342240282/libera_web-0.7.4-py3-none-any.whl"
+    sha256 "490f76b2e7cff51c6ad0f162bed60deabfd778c52a76d5ff52838dd4385694c5"
   end
 
   resource "proxy-tools" do
