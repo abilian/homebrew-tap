@@ -204,6 +204,7 @@ class Plan:
     main_url: str
     main_sha: str
     test: str
+    caveats: str = ""
     macos_note: str = ""
     linux_note: str = ""
     common_dep: dict = field(default_factory=dict)  # {"build":[], "runtime":[]}
@@ -310,8 +311,17 @@ def render(p: Plan) -> str:
         ]
     else:
         L.append("    virtualenv_install_with_resources")
+    L.append("  end")
+    if p.caveats:
+        L += [
+            "",
+            "  def caveats",
+            "    <<~EOS",
+            *(f"      {ln}" if ln else "" for ln in p.caveats.splitlines()),
+            "    EOS",
+            "  end",
+        ]
     L += [
-        "  end",
         "",
         "  test do",
         f"    {p.test}",
@@ -424,6 +434,7 @@ def build_plan(name: str, cfg: dict, version_override: str | None = None) -> Pla
         main_url=main_url,
         main_sha=main_sha,
         test=cfg["test"],
+        caveats=cfg.get("caveats", ""),
         macos_note=cfg.get("macos_note", ""),
         linux_note=cfg.get("linux_note", ""),
         common_dep={"build": cb, "runtime": cr},

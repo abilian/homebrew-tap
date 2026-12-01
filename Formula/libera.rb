@@ -114,6 +114,15 @@ class Libera < Formula
     end
   end
 
+  def caveats
+    <<~EOS
+      To put Libera Suite among your applications (Libera.app in
+      ~/Applications on macOS, a launcher entry on Linux), run:
+        libera --launcher-install
+      Run it again if the application stops opening after an upgrade.
+    EOS
+  end
+
   test do
     assert_match "libera #{version}", shell_output("#{bin}/libera --version")
   end

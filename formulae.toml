@@ -15,6 +15,7 @@
 #   desc / homepage / license   formula metadata ("" => take from PyPI)
 #   python            Homebrew Python formula to build the virtualenv against
 #   test              body of the `test do ... end` block
+#   caveats           text `brew install` prints at the end (`def caveats`)
 #   linux_extra       extra requirements resolved ONLY for Linux
 #                     (e.g. a GUI backend the package doesn't pull itself)
 #   macos_extra       extra requirements resolved ONLY for macOS
@@ -101,6 +102,12 @@ test = 'assert_match "libera #{version}", shell_output("#{bin}/libera --version"
 # The converter, built per platform. Its sdist builds it from the pinned
 # sources, about 47 minutes and a C++ toolchain, so the formula ships the wheel.
 binary_wheels = ["libera-core"]
+# A formula may write only inside its prefix, so it cannot put Libera.app in
+# ~/Applications; the command does, once the user runs it.
+caveats = """To put Libera Suite among your applications (Libera.app in
+~/Applications on macOS, a launcher entry on Linux), run:
+  libera --launcher-install
+Run it again if the application stops opening after an upgrade."""
 macos_note = """The components come with it, as two packages: libera-core, the
 converter, a binary wheel per platform, and libera-web, the editors and fonts."""
 linux_note = """pywebview's GTK backend, as for terminux. On Linux the Flatpak
